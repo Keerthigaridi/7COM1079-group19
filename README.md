@@ -10,3 +10,6 @@ Dataset ds093 (Causes of death), Our World in Data, based on the Global Burden o
 
 ## Team
 Sai Keerthi Garidi (lead), Sudheer Baditha, Loukika Gaddi, Vishwas Walhekar, Samuel Olayemi Faniran
+
+## Result
+Spearman's rho = 0.53, p < 0.001 (n = 204). H0 rejected: a moderate positive correlation.
