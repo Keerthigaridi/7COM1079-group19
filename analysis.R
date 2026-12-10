@@ -71,3 +71,12 @@ fig1 <- ggplot(deaths_2019, aes(x = comm_rate, y = ncd_rate)) +
   theme_minimal()
 ggsave("fig1_scatter.png", plot = fig1, width = 9, height = 6, dpi = 300)
 
+result <- cor.test(deaths_2019$comm_rate, deaths_2019$ncd_rate,
+                   method = "spearman")
+print(result)
+
+if (result$p.value < 0.05) {
+  cat("p-value is below 0.05, so H0 is rejected.\n")
+} else {
+  cat("p-value is not below 0.05, so H0 is not rejected.\n")
+}
