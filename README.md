@@ -7,3 +7,6 @@ Dataset ds093 (Causes of death), Our World in Data, based on the Global Burden o
 
 ## Data
 Dataset ds093 (Causes of death), Our World in Data, based on the Global Burden of Disease study. File 7, year 2019.
+
+## Team
+Sai Keerthi Garidi (lead), Sudheer Baditha, Loukika Gaddi, Vishwas Walhekar, Samuel Olayemi Faniran
