@@ -30,3 +30,44 @@ deaths_2019 %>%
             median_comm = median(comm_rate),
             median_ncd = median(ncd_rate)) %>%
   print()
+
+fig2 <- ggplot(deaths_2019, aes(x = comm_rate)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 50,
+                 fill = "steelblue", colour = "white") +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(deaths_2019$comm_rate),
+                            sd = sd(deaths_2019$comm_rate)),
+                colour = "red", linewidth = 1) +
+  expand_limits(x = c(-200, 1200)) +
+  labs(title = "Distribution of communicable disease death rates, 2019",
+       x = "Communicable disease deaths per 100,000 people (age-standardised)",
+       y = "Density") +
+  theme_minimal()
+ggsave("fig2_hist_communicable.png", plot = fig2, width = 8, height = 5, dpi = 300)
+
+fig3 <- ggplot(deaths_2019, aes(x = ncd_rate)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 50,
+                 fill = "darkorange", colour = "white") +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(deaths_2019$ncd_rate),
+                            sd = sd(deaths_2019$ncd_rate)),
+                colour = "red", linewidth = 1) +
+  expand_limits(x = c(0, 1600)) +
+  labs(title = "Distribution of non-communicable disease death rates, 2019",
+       x = "Non-communicable disease deaths per 100,000 people (age-standardised)",
+       y = "Density") +
+  theme_minimal()
+ggsave("fig3_hist_noncommunicable.png", plot = fig3, width = 8, height = 5, dpi = 300)
+
+fig1 <- ggplot(deaths_2019, aes(x = comm_rate, y = ncd_rate)) +
+  geom_point(aes(colour = continent), size = 2, alpha = 0.8) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              colour = "black", linewidth = 0.8) +
+  expand_limits(x = c(0, 1200), y = c(0, 1600)) +
+  labs(title = "Communicable vs non-communicable disease death rates by country, 2019",
+       x = "Communicable disease deaths per 100,000 people (age-standardised)",
+       y = "Non-communicable disease deaths per 100,000 people (age-standardised)",
+       colour = "Continent") +
+  theme_minimal()
+ggsave("fig1_scatter.png", plot = fig1, width = 9, height = 6, dpi = 300)
+
