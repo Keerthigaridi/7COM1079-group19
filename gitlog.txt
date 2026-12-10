@@ -1,0 +1,6 @@
+7542c2a | Sai Keerthi Garidi | 2026-12-10 | Add Rscript.log and figures
+2b4c554 | Sai Keerthi Garidi | 2026-12-10 | Add Spearman correlation test
+e0cb664 | Sai Keerthi Garidi | 2026-12-10 | Add scatter plot and histograms
+7e142bc | Sai Keerthi Garidi | 2026-12-10 | Clean data: keep 2019 countries and fill continent
+61d2be1 | Sai Keerthi Garidi | 2026-12-10 | Add dataset file 7
+19f7105 | Keerthigaridi | 2026-12-10 | Initial commit
