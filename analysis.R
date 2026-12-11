@@ -48,10 +48,17 @@ deaths_2019 %>%
             median_ncd = median(ncd_rate)) %>%
   print()
 
+# Shared look for all figures: one bar colour and a thin border
+bar_colour <- "steelblue"
+fig_theme <- theme_minimal() +
+  theme(plot.background = element_rect(fill = "white", colour = "grey40",
+                                        linewidth = 0.8),
+        plot.margin = margin(10, 15, 10, 10))
+
 # 5. Supplementary figures: histograms with a normal curve -------------------
 fig2 <- ggplot(deaths_2019, aes(x = comm_rate)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 50,
-                 fill = "steelblue", colour = "white") +
+                 fill = bar_colour, colour = "white") +
   stat_function(fun = dnorm,
                 args = list(mean = mean(deaths_2019$comm_rate),
                             sd = sd(deaths_2019$comm_rate)),
@@ -60,12 +67,13 @@ fig2 <- ggplot(deaths_2019, aes(x = comm_rate)) +
   labs(title = "Distribution of communicable disease death rates, 2019",
        x = "Communicable disease deaths per 100,000 people (age-standardised)",
        y = "Density") +
-  theme_minimal()
-ggsave("fig2_hist_communicable.png", plot = fig2, width = 8, height = 5, dpi = 300)
+  fig_theme
+ggsave("fig2_hist_communicable.png", plot = fig2,
+       width = 8, height = 5, dpi = 300, bg = "white")
 
 fig3 <- ggplot(deaths_2019, aes(x = ncd_rate)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 50,
-                 fill = "darkorange", colour = "white") +
+                 fill = bar_colour, colour = "white") +
   stat_function(fun = dnorm,
                 args = list(mean = mean(deaths_2019$ncd_rate),
                             sd = sd(deaths_2019$ncd_rate)),
@@ -74,8 +82,9 @@ fig3 <- ggplot(deaths_2019, aes(x = ncd_rate)) +
   labs(title = "Distribution of non-communicable disease death rates, 2019",
        x = "Non-communicable disease deaths per 100,000 people (age-standardised)",
        y = "Density") +
-  theme_minimal()
-ggsave("fig3_hist_noncommunicable.png", plot = fig3, width = 8, height = 5, dpi = 300)
+  fig_theme
+ggsave("fig3_hist_noncommunicable.png", plot = fig3,
+       width = 8, height = 5, dpi = 300, bg = "white")
 
 # 6. Main figure: scatter plot -----------------------------------------------
 fig1 <- ggplot(deaths_2019, aes(x = comm_rate, y = ncd_rate)) +
@@ -85,10 +94,11 @@ fig1 <- ggplot(deaths_2019, aes(x = comm_rate, y = ncd_rate)) +
   expand_limits(x = c(0, 1200), y = c(0, 1600)) +
   labs(title = "Communicable vs non-communicable disease death rates by country, 2019",
        x = "Communicable disease deaths per 100,000 people (age-standardised)",
-       y = "Non-communicable disease deaths per 100,000 people (age-standardised)",
+       y = "Non-communicable disease deaths\nper 100,000 people (age-standardised)",
        colour = "Continent") +
-  theme_minimal()
-ggsave("fig1_scatter.png", plot = fig1, width = 9, height = 6, dpi = 300)
+  fig_theme
+ggsave("fig1_scatter.png", plot = fig1,
+       width = 8, height = 5, dpi = 300, bg = "white")
 
 # 7. Hypothesis test ---------------------------------------------------------
 # H0: rho = 0, H1: rho != 0. Spearman is used because neither variable is
