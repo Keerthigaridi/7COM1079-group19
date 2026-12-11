@@ -1,4 +1,3 @@
-0231ce4 | Sudheer Baditha | 2026-12-11 | Add mailmap so all commits show full names
 4837907 | Loukika Gaddi | 2026-12-10 | Add code comments and final report
 196b427 | Vishwas Walhekar | 2026-12-10 | Add main result to README
 882594a | Sudheer Baditha | 2026-12-10 | Add team members to README
